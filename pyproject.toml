@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geo-med-vision"
+version = "0.1.0"
+description = "3D medical imaging (DICOM/NIfTI/SimpleITK) and geometric vision (OpenCV calibration, bundle adjustment, ICP) verification bench"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Zuhal Karadavut" },
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.13",
+  "nibabel>=5.2",
+  "pydicom>=2.4",
+  "SimpleITK>=2.4",
+  "opencv-python-headless>=4.10",
+  "torch>=2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geo_med_vision"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

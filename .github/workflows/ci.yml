@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies (CPU PyTorch)
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python --index-url https://download.pytorch.org/whl/cpu torch
+          uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - name: Lint with Ruff
+        run: .venv/bin/ruff check src tests
+
+      - name: Run unit tests
+        run: .venv/bin/pytest -v
+
+      - name: Run full verification pipeline
+        run: .venv/bin/python -m geo_med_vision.run_verification

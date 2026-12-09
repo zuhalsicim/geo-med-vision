@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "geo-med-vision: 3D Medical Imaging and Geometric Vision Verification Bench"
+message: "If you use this software, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Karadavut
+    given-names: Zuhal
+    orcid: "https://orcid.org/0009-0008-0228-3282"
+repository-code: "https://github.com/zuhalsicim/geo-med-vision"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-09"
+keywords:
+  - medical-imaging
+  - dicom
+  - nifti
+  - simpleitk
+  - computer-vision
+  - bundle-adjustment
+  - camera-calibration
+  - icp

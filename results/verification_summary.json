@@ -1,0 +1,198 @@
+{
+  "medical_imaging": {
+    "phantom_size_voxels": [
+      64,
+      64,
+      32
+    ],
+    "anisotropic_spacing_mm": [
+      0.8,
+      0.8,
+      2.0
+    ],
+    "analytical_lesion_volume_mm3": 904.778684,
+    "nifti_roundtrip": {
+      "bit_exact_nibabel": true,
+      "bit_exact_simpleitk": true,
+      "max_voxel_diff": 0,
+      "nibabel_affine_max_err": 0.0,
+      "origin_max_err_mm": 0.0,
+      "spacing_max_err_mm": 0.0,
+      "direction_max_err": 0.0
+    },
+    "dicom_roundtrip": {
+      "num_slices": 32,
+      "bit_exact_pydicom": true,
+      "bit_exact_simpleitk": true,
+      "max_voxel_diff": 0,
+      "origin_max_err_mm": 0.0,
+      "spacing_max_err_mm": 0.0,
+      "direction_max_err": 0.0
+    },
+    "isotropic_resampling": {
+      "target_spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "resampled_size_voxels": [
+        51,
+        51,
+        64
+      ],
+      "lesion_volume_mm3": 926.0,
+      "lesion_centroid_shift_mm": 0.170451
+    },
+    "simpleitk_rigid_registration": {
+      "gt_euler_deg": [
+        4.5,
+        -3.5,
+        6.0
+      ],
+      "gt_translation_mm": [
+        3.2,
+        -2.8,
+        2.4
+      ],
+      "rotation_error_deg": 0.205647,
+      "translation_error_mm": 0.001481,
+      "lesion_dice_before": 0.40238,
+      "lesion_dice_after": 0.989713,
+      "final_metric_value": 2184.198115,
+      "optimizer_iterations": 24
+    },
+    "anisotropic_spacing_failure_mode": {
+      "analytical_lesion_volume_mm3": 904.778684,
+      "anisotropic_spacing_mm": [
+        0.8,
+        0.8,
+        2.0
+      ],
+      "naive_unit_voxel_volume_mm3": 716.0,
+      "naive_unit_voxel_volume_error_pct": 20.864626,
+      "physical_spacing_volume_mm3": 916.48,
+      "physical_spacing_volume_error_pct": 1.293279,
+      "naive_aniso_morphology": {
+        "dice": 0.82623,
+        "volume_mm3": 645.12,
+        "volume_error_pct": 28.698585,
+        "hd95_mm": 1.6,
+        "hd_max_mm": 1.788854
+      },
+      "isotropic_resampled_morphology": {
+        "dice": 0.93502,
+        "volume_mm3": 813.0,
+        "volume_error_pct": 10.143772,
+        "hd95_mm": 1.0,
+        "hd_max_mm": 1.414214
+      }
+    },
+    "pytorch_3d_unet_detector": {
+      "model_parameters": 16977,
+      "train_volumes": 10,
+      "final_train_loss": 0.137074,
+      "analytical_lesion_volume_mm3": 904.778684,
+      "isotropic_resampled_eval": {
+        "physical_dice": 0.925847,
+        "predicted_volume_mm3": 962.0,
+        "volume_error_pct": 6.324344,
+        "hd95_mm": 1.0,
+        "hd_max_mm": 1.414214,
+        "assd_mm": 0.312717
+      },
+      "naive_anisotropic_eval": {
+        "dice": 0.679654,
+        "naive_unit_volume_mm3": 1132.0,
+        "naive_volume_error_pct": 25.113469,
+        "physical_hd95_mm": 16.979984
+      }
+    }
+  },
+  "geometric_vision": {
+    "camera_calibration": {
+      "pixel_noise_std_px": 0.25,
+      "views_per_camera": 16,
+      "left_camera": {
+        "rms_reprojection_error_px": 0.346688,
+        "fx_error_px": 0.069994,
+        "fy_error_px": 0.186179,
+        "cx_error_px": 3.021464,
+        "cy_error_px": 0.403127,
+        "k1_error": 0.006749,
+        "k2_error": 0.044192,
+        "p1_error": 0.000404,
+        "p2_error": 0.00084
+      },
+      "right_camera": {
+        "rms_reprojection_error_px": 0.339075,
+        "fx_error_px": 0.376042,
+        "fy_error_px": 0.419494,
+        "cx_error_px": 2.024411,
+        "cy_error_px": 2.101001,
+        "k1_error": 0.000914,
+        "k2_error": 0.082407,
+        "p1_error": 0.000382,
+        "p2_error": 0.0004
+      }
+    },
+    "stereo_and_pnp": {
+      "num_points": 80,
+      "pixel_noise_std_px": 0.5,
+      "stereo_baseline_mm": 120.039535,
+      "triangulation_rmse_mm": 3.934215,
+      "triangulation_median_err_mm": 1.960909,
+      "pnp_ransac": {
+        "num_injected_outliers": 10,
+        "recovered_true_inliers": 70,
+        "total_true_inliers": 70,
+        "false_positive_inliers": 0,
+        "rotation_error_deg": 0.013451,
+        "translation_error_mm": 0.297322
+      }
+    },
+    "sparse_bundle_adjustment": {
+      "num_cameras": 6,
+      "num_points": 60,
+      "num_observations": 337,
+      "num_parameters": 209,
+      "jacobian_nnz_fraction": 0.037099,
+      "pixel_noise_std_px": 0.5,
+      "converged": true,
+      "nfev": 8,
+      "reprojection_rms_before_px": 22.081826,
+      "reprojection_rms_after_px": 0.394561,
+      "point_3d_rmse_before_mm": 12.86708,
+      "point_3d_rmse_after_mm": 2.021442,
+      "camera_rot_rmse_before_deg": 2.502682,
+      "camera_rot_rmse_after_deg": 0.075555,
+      "camera_trans_rmse_before_mm": 8.332091,
+      "camera_trans_rmse_after_mm": 1.105558
+    },
+    "rigid_point_cloud_registration": {
+      "num_points": 250,
+      "noise_std_mm": 0.35,
+      "gt_euler_deg": [
+        14.0,
+        -11.0,
+        18.0
+      ],
+      "gt_translation_mm": [
+        15.5,
+        -12.0,
+        9.5
+      ],
+      "kabsch": {
+        "rotation_error_deg": 0.05798,
+        "translation_error_mm": 0.025851,
+        "aligned_rmse_mm": 0.588142
+      },
+      "icp": {
+        "iterations": 14,
+        "rotation_error_deg": 0.058886,
+        "translation_error_mm": 0.028451,
+        "aligned_rmse_mm": 0.588162
+      }
+    }
+  },
+  "runtime_seconds": 15.102486
+}
