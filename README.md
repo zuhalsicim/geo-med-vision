@@ -67,4 +67,4 @@ On Windows, replace `.venv/bin/` with `.venv\Scripts\`.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
+Apache-2.0. See [LICENSE](LICENSE).
